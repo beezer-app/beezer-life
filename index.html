@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09131f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Beezer Life">
+<title>Beezer Life</title>
+<style>
+:root{color-scheme:dark;--bg:#090f18;--panel:#111c2a;--panel2:#142335;--line:#25394e;--text:#eaf3ff;--muted:#92a7bd;--blue:#36b9ff;--blue2:#1684d8;--teal:#56d9c6;--purple:#a9a0ff;--yellow:#ffc971;--red:#ff7f8e;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% -30%,#173b58 0,transparent 58%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button:disabled{opacity:.5;cursor:default}button{border:0}a{color:var(--blue)}.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100dvh;background:#0b1522ed;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:8px}.brand{display:flex;align-items:center;gap:11px;padding:8px 7px 25px}.mark{width:39px;height:39px;border:1px solid #489ddb;border-radius:13px;background:linear-gradient(145deg,#14466b,#0d253b);display:grid;place-items:center;box-shadow:0 0 24px #169fff25;color:var(--blue);font-size:23px;font-weight:900}.brand strong{display:block;font-size:18px;letter-spacing:1.5px}.brand small{color:var(--muted);font-size:11px;letter-spacing:2px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{display:flex;align-items:center;gap:11px;background:transparent;color:var(--muted);text-align:left;padding:13px 12px;border-radius:12px;font-weight:650}.nav button.active{background:#12304a;color:var(--blue);box-shadow:inset 3px 0 var(--blue)}.nav button:hover{background:#172a3d}.nav .ico{width:23px;text-align:center;font-size:18px}.sidefoot{margin-top:auto;color:var(--muted);font-size:12px;padding:10px;display:flex;align-items:center;gap:9px}.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}.main{max-width:1280px;width:100%;margin:auto;padding:30px 34px 50px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--blue);font-weight:750;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,36px);line-height:1.12;letter-spacing:-1.1px;margin:6px 0}.muted{color:var(--muted)}.datebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.btn,.iconbtn{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-weight:650;min-height:42px}.iconbtn{padding:9px 13px}.btn:hover,.iconbtn:hover{border-color:var(--blue)}.primary{background:var(--blue);border:1px solid var(--blue);color:#07141f;box-shadow:0 3px 18px #25a8ff2b}.primary:hover{background:#73d0ff}.subtle{background:transparent;color:var(--muted)}.danger{color:var(--red)}.datebar input{width:140px;padding:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text)}.grid{display:grid;gap:15px;grid-template-columns:repeat(4,minmax(0,1fr))}.metric{background:linear-gradient(145deg,#142438,#101c2a);border:1px solid var(--line);padding:19px;border-radius:var(--radius);min-height:156px;min-width:0;display:flex;flex-direction:column;gap:8px}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;font-weight:650}.metric-ico{font-size:19px;color:var(--blue)}.value{font-size:clamp(26px,3vw,34px);line-height:1.05;font-weight:780;letter-spacing:-1px;overflow-wrap:anywhere}.unit{font-size:12px;font-weight:550;color:var(--muted);letter-spacing:0}.progress{height:6px;background:#293b4e;overflow:hidden;border-radius:99px;margin-top:auto}.progress>i{height:100%;display:block;background:var(--blue);border-radius:99px}.metric small{color:var(--muted);font-size:12px;min-height:17px}.section{margin-top:24px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}.sectionhead h2{margin:0;font-size:19px;letter-spacing:-.3px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.split{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick button{background:#122c42;border:1px solid #264a65;border-radius:13px;min-height:74px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-weight:680}.quick button:hover{border-color:var(--blue);background:#173c55}.quick button b{font-size:20px;color:var(--blue)}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.flex{flex:1;min-width:0}.title{font-weight:700;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}.list{display:flex;flex-direction:column}.entry{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);min-width:0}.entry:last-child{border-bottom:0}.entry-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;background:#18314a;border-radius:12px;color:var(--blue);font-size:17px}.entry .actions{display:flex;gap:3px}.actions button{background:transparent;padding:9px;color:var(--muted);border-radius:8px;font-size:16px;min-width:34px}.actions button:hover{background:var(--panel2);color:var(--text)}.empty{text-align:center;color:var(--muted);padding:30px 12px;font-size:14px}.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:6px}.water-quick{display:flex;gap:8px;flex-wrap:wrap}.water-quick button{flex:1;min-width:70px}.tag{display:inline-block;font-size:11px;padding:4px 8px;border:1px solid var(--line);background:#172b3e;color:var(--muted);border-radius:999px}.tag.blue{color:var(--blue);border-color:#2a5576}.checks .checkrow{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.checkrow:last-child{border-bottom:0}.checkrow input{height:21px;width:21px;accent-color:var(--blue);flex:none}.checkrow.done .title{text-decoration:line-through;color:var(--muted)}.chart{height:185px;display:flex;align-items:flex-end;gap:10px;padding-top:12px}.barcol{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:flex-end}.bararea{height:125px;width:100%;display:flex;align-items:flex-end;justify-content:center;background:#0b1522;border-radius:8px;overflow:hidden}.bar{width:50%;min-width:7px;max-width:42px;background:linear-gradient(180deg,var(--blue),#215c8b);border-radius:6px 6px 0 0;min-height:2px}.barcol span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;max-width:100%;text-overflow:ellipsis}.barcol b{font-size:11px;white-space:nowrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{background:#152435;padding:8px 13px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-weight:600}.tabs button.active{color:var(--blue);border-color:#3a8bba;background:#142f48}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #34485e;border-radius:10px;background:#0b1522;color:var(--text);min-height:44px;min-width:0}.field textarea{resize:vertical;min-height:82px}.full{grid-column:1/-1}.field small{color:var(--muted)}.modal{position:fixed;inset:0;z-index:20;background:#02060bbd;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}.modal[hidden]{display:none}.dialog{width:min(100%,560px);max-height:92dvh;overflow:auto;background:#111d2b;border:1px solid #34516a;border-radius:22px;padding:23px;box-shadow:0 25px 100px #0009}.dialog h2{margin:0;font-size:22px}.dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:24px;right:24px;z-index:40;background:#183c46;border:1px solid #3b8c81;color:#f0fff9;border-radius:12px;padding:12px 18px;box-shadow:0 8px 30px #0008;max-width:85vw}.toast[hidden]{display:none}.mobile{display:none}.status{border:1px solid #28485d;background:#11263a;border-radius:13px;padding:13px 16px;color:#a6c4df;font-size:13px;line-height:1.5}.settingsgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.settingsgrid .panel h2{font-size:18px;margin:0 0 12px}.statsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.settingsgrid .formgrid{margin-top:15px}.logo-mobile{display:none}.inline-note{font-size:12px;color:var(--muted);margin:10px 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1050px){.main{padding:25px 22px 40px}.app{grid-template-columns:190px minmax(0,1fr)}.side{padding:18px 10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.statsgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:730px){.app{display:block}.side{display:none}.main{padding:18px 14px calc(88px + env(safe-area-inset-bottom))}.top{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px}.top h1{font-size:27px}.datebar{justify-content:flex-start;width:100%;gap:5px}.datebar input{width:auto;flex:1;min-width:110px}.metric{min-height:139px;padding:15px;border-radius:16px}.grid{gap:10px}.split,.settingsgrid,.statsgrid{grid-template-columns:1fr}.section{margin-top:20px}.panel{padding:15px}.quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.quick button{min-height:68px;font-size:12px;padding:8px 4px}.mobile{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:10;background:#0c1826f5;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:5px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}.mobile button{min-width:0;background:transparent;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 5px;flex:1;border-radius:9px}.mobile button b{font-size:20px;line-height:1.1;font-weight:500}.mobile button.active{color:var(--blue);background:#12304a}.toast{bottom:83px;right:12px}.dialog{padding:18px}.modal{align-items:flex-end;padding:8px}.dialog{max-height:93dvh;width:100%;border-radius:20px}.logo-mobile{display:block}.entry{gap:8px}.entry-icon{width:34px;height:34px}.entry .actions button{padding:5px;min-width:28px}.datebar .btn{font-size:12px;padding:8px}.datebar .iconbtn{padding:8px 12px}}
+@media(max-width:360px){.metric{padding:12px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.mobile button{font-size:9px}.quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:730px){.mobile button{padding:6px 2px;font-size:9px}.garmin-grid .metric{min-height:125px}}
+
+.dash-heading{margin:0 0 12px}.dash-heading h2{margin:0;font-size:17px}.dashboard13 .metric{min-height:145px}.dash-metric .value{font-size:clamp(23px,2.4vw,32px);line-height:1.15;overflow-wrap:anywhere}.dash-progress{height:6px;border-radius:20px;background:#23374c;margin:12px 0 4px;overflow:hidden}.dash-progress i{height:100%;display:block;background:linear-gradient(90deg,#1684d8,#36b9ff);border-radius:20px}.dash-status{display:inline-block;margin-top:8px;font-size:11px;padding:3px 8px;border-radius:8px;background:#23374c;color:#b5c6db;align-self:flex-start}.dash-status.good{background:#123d3c;color:#86e6cf}.dash-status.warn{background:#453b27;color:#ffd88c}.weekly-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.weekly-stat{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.weekly-stat b{font-size:20px;line-height:1.3}.weekly-stat small{color:var(--muted);font-size:11px;font-weight:400}.weight-trend{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.weight-trend svg{width:100%;height:90px;display:block;margin:10px 0}#profilePreview{margin-top:12px}.dashboard13 .metric .progress{display:none}@media(max-width:730px){.weekly-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard13 .metric{min-height:144px}.dash-metric .value{font-size:24px}.dash-heading h2{font-size:15px}.dash-status{font-size:10px}.weekly-stat{padding:10px}.weekly-stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side"><div class="brand"><div class="mark">B</div><div><strong>BEEZER</strong><small> LIFE</small></div></div><nav class="nav" id="desktopNav"></nav><div class="sidefoot"><span class="dot"></span><span id="saveStatus">Lokální deník · v1.3</span></div></aside>
+<main class="main"><header class="top"><div><div class="eyebrow">Beezer Life</div><h1 id="pageTitle">Dnes</h1><div id="subtitle" class="muted"></div></div><div class="datebar"><button class="iconbtn" id="prev" aria-label="Předchozí den">‹</button><input id="dateInput" type="date" aria-label="Datum deníku"><button class="iconbtn" id="next" aria-label="Další den">›</button><button class="btn subtle" id="today">Dnes</button></div></header><div id="view"></div></main>
+</div>
+<nav class="mobile" id="mobileNav"></nav>
+<div class="modal" id="modal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><h2 id="modalTitle"></h2><button class="iconbtn subtle" id="close" aria-label="Zavřít">×</button></header><form id="form"><div id="fields" class="formgrid"></div><div class="form-actions"><button type="button" class="btn subtle" id="cancel">Zrušit</button><button class="btn primary" type="submit">Uložit</button></div></form></section></div>
+<div class="toast" role="status" id="toast" hidden></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<script>
+'use strict';
+const KEY='beezer-life-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>Number(v)||0;
+const fmt=(v,d=0)=>Number(v).toLocaleString('cs-CZ',{maximumFractionDigits:d});
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const todayKey=()=>dateKey(new Date());
+const asDate=s=>new Date(s+'T12:00:00');
+const shift=(s,k)=>{let d=asDate(s);d.setDate(d.getDate()+k);return dateKey(d)};
+const timeNow=()=>new Date().toTimeString().slice(0,5);
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const blank=()=>({version:1,records:[],habits:[],checks:{},settings:{name:'Michal',calories:'',water:'',sleep:'',movement:'',protein:'',carbs:'',fat:'',estimateWeight:''}});
+let state=blank(),storageOK=true;
+try{let raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(!valid(parsed))throw Error('Neplatná data');state={...blank(),...parsed,settings:{...blank().settings,...parsed.settings}}}}catch(e){storageOK=false;console.warn(e)}
+function valid(v){return v&&v.version===1&&Array.isArray(v.records)&&Array.isArray(v.habits)&&v.checks&&typeof v.checks==='object'&&v.settings&&typeof v.settings==='object'&&v.records.every(r=>r&&typeof r.id==='string'&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&['food','water','workout','sleep','body','recovery','task','note'].includes(r.type))&&v.habits.every(h=>h&&typeof h.id==='string'&&typeof h.name==='string')}
+let selected=todayKey(),page='home',activeModal=null,trend='water',historyType='all',toastTimer;
+const nav=[['home','◫','Přehled'],['food','◉','Jídlo'],['workout','↗','Pohyb'],['health','☾','Režim'],['habits','✓','Návyky'],['history','▥','Historie'],['garmin','⌚','Garmin'],['settings','⚙','Nastavení']];
+const meta={food:['◉','Jídlo'],water:['◊','Pití'],workout:['↗','Trénink'],sleep:['☾','Spánek'],body:['⚖','Tělesné údaje'],recovery:['♡','Regenerace'],task:['✓','Úkol'],note:['✎','Poznámka']};
+const names={home:'Denní přehled',food:'Stravování a pití',workout:'Tréninkový deník',health:'Spánek a regenerace',habits:'Návyky a osobní úkoly',history:'Historie a trendy',garmin:'Garmin Connect',settings:'Nastavení'};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch(e){storageOK=false;toast('Uložení selhalo — exportuj zálohu, než stránku zavřeš.')}render();scheduleCloud()}
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+const day=()=>state.records.filter(r=>r.date===selected);
+const of=t=>day().filter(r=>r.type===t);
+const sum=(list,k)=>list.reduce((a,r)=>a+n(r[k]),0);
+const sorted=list=>[...list].sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||''))||String(b.id).localeCompare(String(a.id)));
+const latest=(t,date=selected)=>sorted(state.records.filter(r=>r.type===t&&r.date<=date))[0];
+const activeHabits=()=>state.habits.filter(h=>!h.archived&&(!h.start||h.start<=selected));
+function navRender(){for(let id of ['desktopNav','mobileNav'])$(id).innerHTML=nav.map(([key,i,l])=>`<button data-nav="${key}" class="${page===key?'active':''}" aria-current="${page===key?'page':'false'}"><${id==='desktopNav'?'span':'b'} class="ico">${i}</${id==='desktopNav'?'span':'b'}><span>${l}</span></button>`).join('')}
+function button(label,attr='',cls='btn'){return `<button class="${cls}" ${attr}>${label}</button>`}
+const add=(type,label='+ Přidat')=>button(label,`data-add="${type}"`,'btn primary');
+function metric(label,icon,val,unit,actual,target,caption=''){let pct=n(target)>0?Math.min(100,n(actual)/n(target)*100):0;return `<div class="metric"><div class="metric-top"><span>${label}</span><span class="metric-ico">${icon}</span></div><div class="value">${val} <span class="unit">${unit}</span></div><div class="progress" ${n(target)?'':'style="visibility:hidden"'}><i style="width:${pct}%"></i></div><small>${caption|| (n(target)?'Vlastní cíl: '+fmt(target,2)+' '+unit:'Cíl není nastaven')}</small></div>`}
+const header=(title,b='')=>`<div class="sectionhead"><h2>${title}</h2>${b}</div>`;
+const empty=(title='Zatím žádný záznam',hint='Přidej první záznam.')=>`<div class="empty"><b>${title}</b>${hint}</div>`;
+function describe(r){switch(r.type){case 'food':return [r.name||'Jídlo',[r.meal,r.grams?fmt(r.grams)+' g':'',energyLabel(r),r.protein?fmt(r.protein,1)+' g B':'',r.carbs?fmt(r.carbs,1)+' g S':'',r.fat?fmt(r.fat,1)+' g T':'',r.fiber?fmt(r.fiber,1)+' g vlákniny':''].filter(Boolean).join(' · ')];case 'water':return [r.name||'Voda',fmt(r.ml)+' ml · '+energyLabel(r)];case 'workout':return [r.name||'Trénink',[r.kind,r.minutes?fmt(r.minutes,1)+' min':'',r.distance?fmt(r.distance,2)+' km':'',r.steps?fmt(r.steps)+' kroků':'',energyLabel(r),r.hr?fmt(r.hr)+' tep/min':'',r.maxhr?'max '+fmt(r.maxhr):'',r.sets&&r.reps? r.sets+' × '+r.reps:'',r.weight?fmt(r.weight,1)+' kg':'',r.rpe?'RPE '+r.rpe:''].filter(Boolean).join(' · ')];case 'sleep':return ['Spánek',[fmt(r.hours,2)+' h',r.quality?'kvalita '+r.quality+'/5':'',r.bedtime?'usnutí '+r.bedtime:'',r.wake?'vstávání '+r.wake:''].filter(Boolean).join(' · ')];case 'body':return ['Tělesné údaje',[r.weight?fmt(r.weight,1)+' kg':'',r.waist?fmt(r.waist,1)+' cm pas':''].filter(Boolean).join(' · ')];case 'recovery':return ['Denní check-in',[r.energy?'energie '+r.energy+'/5':'',r.mood?'nálada '+r.mood+'/5':'',r.fatigue?'únava '+r.fatigue+'/5':'',r.stress?'stres '+r.stress+'/5':''].filter(Boolean).join(' · ')];case 'task':return [r.name,r.done?'Hotovo':'Otevřený úkol'];case 'note':return ['Poznámka',r.note||''];default:return ['Záznam','']}}
+function entry(r,withDate=false){const [title,sub]=describe(r);return `<div class="entry"><div class="entry-icon">${meta[r.type][0]}</div><div class="flex"><div class="title">${esc(title)}</div><div class="small">${withDate?esc(r.date)+' · ':''}${esc(r.time||'')}${sub?' · '+esc(sub):''}</div>${r.note&&r.type!=='note'?'<div class="small">'+esc(r.note)+'</div>':''}${r.intervals?'<div class="small">Intervaly: '+esc(r.intervals)+'</div>':''}</div><div class="actions"><button aria-label="Upravit záznam" data-edit="${esc(r.id)}">✎</button><button aria-label="Smazat záznam" data-delete="${esc(r.id)}">×</button></div></div>`}
+function entries(list,withDate=false){return list.length?'<div class="list">'+sorted(list).map(r=>entry(r,withDate)).join('')+'</div>':empty()}
+function quickButtons(){return `<div class="quick">${[['food','◉','Jídlo'],['water','◊','Pití'],['workout','↗','Trénink'],['sleep','☾','Spánek'],['body','⚖','Váha'],['task','✓','Úkol'],['note','✎','Poznámka']].map(([t,i,l])=>`<button data-add="${t}"><b>${i}</b>${l}</button>`).join('')}</div>`}
+function waterQuick(){return '<div class="water-quick">'+[250,500,750].map(v=>button('+'+v+' ml',`data-water="${v}"`)).join('')+'</div>'}
+function checks(compact=false){let habits=activeHabits(),tasks=of('task');if(!habits.length&&!tasks.length)return empty('Žádné návyky ani úkoly','Přidej vlastní denní rutinu nebo jednorázový úkol.');let h=habits.map(x=>{let done=!!state.checks[selected]?.[x.id];return `<div class="checkrow ${done?'done':''}"><input type="checkbox" aria-label="${esc(x.name)}" data-habit="${esc(x.id)}" ${done?'checked':''}><div class="flex"><div class="title">${esc(x.name)}</div><div class="small">Denní návyk</div></div>${compact?'':`<div class="actions"><button data-archive-habit="${esc(x.id)}" aria-label="Ukončit návyk">×</button></div>`}</div>`}).join('');let t=tasks.map(r=>`<div class="checkrow ${r.done?'done':''}"><input type="checkbox" aria-label="${esc(r.name)}" data-task="${esc(r.id)}" ${r.done?'checked':''}><div class="flex"><div class="title">${esc(r.name)}</div><div class="small">Jednorázový úkol</div>${r.note?'<div class="small">'+esc(r.note)+'</div>':''}</div>${compact?'':`<div class="actions"><button data-edit="${esc(r.id)}" aria-label="Upravit úkol">✎</button><button data-delete="${esc(r.id)}" aria-label="Smazat úkol">×</button></div>`}</div>`).join('');return '<div class="checks">'+h+t+'</div>'}
+function overview(){let d=day();return `${dashboard13()}
+<div class="section">${header('Rychlý zápis')}${quickButtons()}</div>${weeklyPanel()}<div class="section split"><section class="panel">${header('Záznamy vybraného dne',button('Historie','data-nav="history"','btn subtle'))}${entries(d.filter(r=>r.type!=='task').slice().sort((a,b)=>(b.time||'').localeCompare(a.time||'')).slice(0,8))}</section><div><section class="panel">${header('Rychlé doplnění vody')}${waterQuick()}<p class="inline-note">Zapíše vodu na vybraný den.</p></section><section class="panel section">${header('Návyky a úkoly',button('Zobrazit','data-nav="habits"','btn subtle'))}${checks(true)}</section></div></div>`}
+function foodPage(){const f=of('food'),w=of('water'),cfg=state.settings,intake=intakeStats();return `<div class="grid">${metric('Kalorie','◉',energyValue(intake),'kcal',intake.sum,energyGoal(),energyCaption(intake)+(energyGoal()?' · plán ≈ '+fmt(energyGoal())+' kcal':''))}${metric('Bílkoviny','B',f.some(r=>hasValue(r.protein))?fmt(sum(f,'protein'),1):'—','g',sum(f,'protein'),cfg.protein)}${metric('Sacharidy','S',f.some(r=>hasValue(r.carbs))?fmt(sum(f,'carbs'),1):'—','g',sum(f,'carbs'),cfg.carbs)}${metric('Tuky','T',f.some(r=>hasValue(r.fat))?fmt(sum(f,'fat'),1):'—','g',sum(f,'fat'),cfg.fat)}</div><div class="section split"><section class="panel">${header('Jídla',add('food'))}${entries(f)}<p class="inline-note">Prázdné kcal aplikace zkusí odhadnout z názvu a poznámky. Odhad lze kdykoli přepsat. Nerozpoznaná jídla nejsou započtená; částečné odhady jsou označené.</p></section><section class="panel">${header('Pití',add('water'))}<div class="value" style="margin-bottom:15px;color:var(--blue)">${fmt(sum(w,'ml')/1000,2)} <span class="unit">l</span></div>${waterQuick()}<div style="margin-top:12px">${entries(w)}</div></section></div>`}
+function workouts(){let x=of('workout');return `<div class="grid">${metric('Aktivní minuty','↗',fmt(sum(x,'minutes'),1),'min',sum(x,'minutes'),dashGoal('movement'))}${targetMetric('Kroky',dailyGarmin()?.steps??(x.some(r=>positive(r.steps))?sum(x,'steps'):null),dashGoal('steps'),'kroků','▥',0,dailyGarmin()?.steps!=null?'Garmin':'Ručně')}${metric('Vzdálenost','→',fmt(sum(x,'distance'),2),'km',0,0,'Zadaná vzdálenost')}${expenditureMetric()}</div><div class="section panel">${header('Zaznamenat pohyb',add('workout','+ Trénink'))}<div class="quick">${[['Airbike','↗'],['Posilovna','▥'],['Chůze','→'],['Kroky','＋']].map(([a,i])=>`<button data-workout="${a}"><b>${i}</b>${a}</button>`).join('')}</div></div><div class="section panel">${header('Tréninky')}${entries(x)}</div>`}
+function health(){let s=of('sleep'),r=of('recovery'),b=of('body');return `<div class="grid">${metric('Spánek','☾',sleepFor().hours!=null?fmt(sleepFor().hours,2):'—','h',sleepFor().hours??0,dashGoal('sleep'),sleepFor().source)}${metric('Hmotnost','⚖',currentWeight()?fmt(currentWeight(),1):'—','kg',0,0,'Poslední zadaná hodnota')}${metric('Energie','♡',r[0]?.energy?esc(r[0].energy)+'/5':'—','',0,0,'Dnešní subjektivní stav')}${metric('Únava','◌',r[0]?.fatigue?esc(r[0].fatigue)+'/5':'—','',0,0,'Dnešní subjektivní stav')}</div><div class="section split"><section class="panel">${header('Spánek',add('sleep'))}${entries(s)}</section><section class="panel">${header('Regenerace',add('recovery'))}${entries(r)}</section></div><section class="section panel">${header('Tělesné údaje',add('body'))}${entries(b)}</section>`}
+function habitPage(){return `<section class="panel">${header('Denní návyky a úkoly',`<div class="row wrap">${button('+ Návyk','data-add="habit"')}${add('task','+ Úkol')}</div>`)}${checks()}</section><section class="section panel">${header('Poznámky',add('note'))}${entries(of('note'))}</section><p class="inline-note">Návyky se zobrazují každý den od jejich založení. Jednorázové úkoly patří k datu, které si zvolíš.</p>`}
+const trends={water:['Pití','l',r=>sum(r.filter(x=>x.type==='water'),'ml')/1000],food:['Kalorie','kcal',r=>intakeStats(r).sum],burn:['Aktivní výdej · ručně','kcal',r=>energyStats(r.filter(x=>x.type==='workout')).sum],workout:['Pohyb','min',r=>sum(r.filter(x=>x.type==='workout'),'minutes')],sleep:['Spánek','h',r=>sum(r.filter(x=>x.type==='sleep'),'hours')],body:['Hmotnost','kg',r=>n(sorted(r.filter(x=>x.type==='body'&&x.weight))[0]?.weight)]};
+function history(){let dates=Array.from({length:7},(_,i)=>shift(selected,i-6)),[label,u,calc]=trends[trend],values=dates.map(k=>calc(state.records.filter(r=>r.date===k))),max=Math.max(...values,1),records=state.records.filter(r=>historyType==='all'||r.type===historyType);return `<section class="panel">${header('Posledních 7 dní')}<div class="tabs">${Object.entries(trends).map(([k,[l]])=>`<button data-trend="${k}" class="${trend===k?'active':''}">${l}</button>`).join('')}</div><div class="small">${label} · ${u} · ${dates[0]} až ${dates[6]}</div><div class="chart">${values.map((v,i)=>`<div class="barcol"><b>${v?fmt(v,2):'—'}</b><div class="bararea"><div class="bar" style="height:${v/max*100}%;visibility:${v?'visible':'hidden'}"></div></div><span>${asDate(dates[i]).toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric'})}</span></div>`).join('')}</div><p class="inline-note">Bez záznamu se zobrazí pomlčka. Energetické grafy zahrnují orientační odhady; neúplné záznamy mohou součet podhodnotit.</p></section><section class="section panel">${header('Historie záznamů',`<select id="historyFilter" class="btn" aria-label="Filtrovat záznamy"><option value="all">Vše</option>${Object.entries(meta).map(([k,[i,l]])=>`<option value="${k}" ${historyType===k?'selected':''}>${l}</option>`).join('')}</select>`)}${entries(records,true)}</section>`}
+function inputField(key,label,type='text',opts={}){let {value='',placeholder='',min,max,step,required=false,full=false,choices,hint}=opts;let attrs=`name="${key}" id="f-${key}" ${required?'required':''}`;let control=choices?`<select ${attrs}><option value="">Vyber</option>${choices.map(c=>`<option value="${esc(c)}" ${String(c)===String(value)?'selected':''}>${esc(c)}</option>`).join('')}</select>`:type==='textarea'?`<textarea ${attrs} placeholder="${esc(placeholder)}">${esc(value)}</textarea>`:`<input ${attrs} type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}" ${min!==undefined?'min="'+min+'"':''} ${max!==undefined?'max="'+max+'"':''} ${step!==undefined?'step="'+step+'"':''}>`;return `<div class="field ${full?'full':''}"><label for="f-${key}">${label}</label>${control}${hint?'<small>'+hint+'</small>':''}</div>`}
+function settings(){let c=state.settings;return `<div class="settingsgrid">${profilePanel()}<section class="panel"><h2>Vlastní cíle</h2><p class="muted">Volitelná úprava výživových cílů. Prázdné kcal použijí orientační plán z profilu, je-li dostupný. Nepoužívej nižší příjem jako skóre úspěchu.</p><form id="settingsForm"><div class="formgrid">${inputField('name','Jméno','text',{value:c.name,full:true})}${[['calories','Denní energie (kcal)'],['protein','Bílkoviny (g)'],['carbs','Sacharidy (g)'],['fat','Tuky (g)']].map(([k,l])=>inputField(k,l,'number',{value:c[k],min:0,step:'any',placeholder:'Bez cíle'})).join('')}</div><div class="form-actions"><button type="submit" class="btn primary">Uložit nastavení</button></div></form></section><section class="panel"><h2>Soukromí a záloha</h2><div class="status">Po přihlášení se ruční deník automaticky ukládá do tvého soukromého Beezer Hubu. Bez internetu zůstává na tomto zařízení a synchronizuje se po připojení. Garmin se načítá na vyžádání.</div><p class="muted">Export je volitelný. Import nahradí aktuální deník obsahem souboru.</p><div class="row wrap">${button('Export JSON','data-export="1"','btn primary')}${button('Import zálohy','data-import="1"')}</div><p class="inline-note">${state.records.length} záznamů · ${state.habits.length} návyků</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Mobilní použití</h2><p class="muted">Po nahrání na vlastní HTTPS web otevři aplikaci v Safari. V nabídce Sdílet zvol Přidat na plochu. Přihlas se stejným účtem na každém zařízení.</p><p class="inline-note">Verze 1.3 · osobní profil, cíle, týdenní trendy a Garmin. Spánek zatím ručně.</p></section></div>`}
+function render(){navRender();$('pageTitle').textContent=page==='home'?(selected===todayKey()?'Dnes · '+(state.settings.name||''):'Denní přehled'):names[page];$('subtitle').textContent=asDate(selected).toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('dateInput').value=selected;$('saveStatus').textContent=storageOK?(cloudReady()?cloudMessage+' · v1.3':'Lokální deník · v1.3'):'Úložiště nedostupné';let pages={home:overview,food:foodPage,workout:workouts,health,habits:habitPage,history,garmin:garminPage,settings};$('view').innerHTML=(!storageOK?'<div class="status" style="margin-bottom:15px">Upozornění: místní úložiště není dostupné nebo se nepodařilo načíst. Exportuj zálohu před zavřením.</div>':'')+(page==='home'?'<p class="small" id="cloudMini" style="margin:0 0 12px">'+esc(cloudMessage)+'</p>':'')+pages[page]()+ (page==='home'?garminHome()+cloudBanner():page==='garmin'||page==='settings'?cloudBanner():'')}
+function setPage(p){if(!names[p])return;if(page==='settings'&&p!=='settings'&&settingsDirty&&!confirm('Odejít bez uložení změn?'))return;settingsDirty=false;page=p;render();window.scrollTo({top:0,behavior:'instant'})}
+function setDate(d){if(settingsDirty)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(asDate(d).getTime()))return;selected=d;render();if(usableSession()&&!garminDays.has(d))syncGarmin()}
+function openModal(type,record={},preset=''){activeModal={type,id:record.id||null};let fields=[];const field=(key,label,t='text',opts={})=>fields.push(inputField(key,label,t,{value:record[key]??'',...opts}));const num=(k,l,opts={})=>field(k,l,'number',{min:0,step:'any',...opts});const choice=(k,l,choices,opts={})=>field(k,l,'text',{choices,...opts});if(type!=='habit'){field('date','Datum','date',{value:record.date||selected,required:true});field('time','Čas','time',{value:record.time||timeNow()})}
+switch(type){case'food':field('name','Potravina / jídlo','text',{required:true,full:true,placeholder:'Např. vejce, žitný chléb'});choice('meal','Část dne',['Snídaně','Svačina','Oběd','Večeře','Ostatní']);num('grams','Porce (g)');num('kcal','Energie (kcal)',{placeholder:'Prázdné = automatický odhad'});num('protein','Bílkoviny (g)');num('carbs','Sacharidy (g)');num('fat','Tuky (g)');num('fiber','Vláknina (g)');break;
+case'water':field('name','Nápoj','text',{value:record.name||'Voda',required:true,full:true});num('ml','Množství (ml)',{required:true,min:1,step:1,placeholder:'500'});num('kcal','Energie nápoje (kcal)',{placeholder:'Prázdné = automatický odhad'});break;
+case'workout':field('name','Název tréninku / cviku','text',{value:record.name||preset||'',required:true,full:true,placeholder:'Airbike / bench press'});choice('kind','Typ',['Kardio','Silový','Chůze','Hokej','Mobilita','Jiné'],{value:record.kind||({Airbike:'Kardio',Posilovna:'Silový',Chůze:'Chůze',Kroky:'Chůze'}[preset]||'')});num('minutes','Délka (min)');num('distance','Vzdálenost (km)');num('steps','Kroky',{step:1});num('kcal','Aktivní kcal (ručně / stroj)',{placeholder:'Prázdné = automatický odhad'});num('hr','Průměrný tep (tep/min)');num('maxhr','Max. tep (tep/min)');num('sets','Série',{step:1});num('reps','Opakování',{step:1});num('weight','Zátěž (kg)');choice('rpe','Náročnost RPE 1–10',[1,2,3,4,5,6,7,8,9,10].map(String));field('intervals','Intervaly','text',{full:true,placeholder:'Např. 6 × 10 s / 100 s'});break;
+case'sleep':num('hours','Délka spánku (h)',{required:true,step:0.01,min:0.01,max:24,hint:'Např. 7,5 pro 7 h 30 min.'});choice('quality','Kvalita (1–5)',['1','2','3','4','5']);field('bedtime','Usnutí','time');field('wake','Vstávání','time');break;
+case'body':num('weight','Hmotnost (kg)',{min:0.1,step:0.1});num('waist','Obvod pasu (cm)',{min:0.1,step:0.1});break;
+case'recovery':for(let [k,l] of [['energy','Energie (1 nízká – 5 vysoká)'],['mood','Nálada (1 špatná – 5 dobrá)'],['fatigue','Únava (1 nízká – 5 vysoká)'],['stress','Stres (1 nízký – 5 vysoký)']])choice(k,l,['1','2','3','4','5']);break;
+case'task':field('name','Název úkolu','text',{required:true,full:true,placeholder:'Např. Připravit si věci na trénink'});break;
+case'habit':field('name','Název denního návyku','text',{required:true,full:true,placeholder:'Např. Procházka'});field('start','Platí od','date',{value:selected,required:true,full:true});break;
+case'note':break;}
+if(type!=='habit')field('note','Poznámka','textarea',{full:true,required:type==='note',placeholder:type==='food'?'Např. 2 ks, miska, talíř, půl porce':type==='workout'?'Např. 30 min, svižná chůze, 3 km':'Volitelné podrobnosti'});$('modalTitle').textContent=(record.id?'Upravit: ':'Nový záznam: ')+(meta[type]?.[1]||'Návyk');$('fields').innerHTML=fields.join('')+(['food','water','workout'].includes(type)?'<div id="estimatePreview" class="status full" role="status"></div>':'');formEnergyPreview();$('modal').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('fields').querySelector('[name="name"],[name="hours"],[name="note"]')?.focus(),50)}
+$('form').addEventListener('input',formEnergyPreview);
+function closeModal(){activeModal=null;$('modal').hidden=true;document.body.style.overflow=''}
+$('form').addEventListener('submit',e=>{e.preventDefault();if(!activeModal)return;let data=Object.fromEntries(new FormData(e.target)),{type,id}=activeModal;if(data.name!==undefined){data.name=data.name.trim();if(!data.name)return toast('Zadej název.')}if(type==='body'&&!data.weight&&!data.waist)return toast('Zadej hmotnost nebo obvod pasu.');if(type==='recovery'&&!data.energy&&!data.mood&&!data.fatigue&&!data.stress&&!data.note)return toast('Zadej alespoň jeden údaj.');if(type==='habit'){state.habits.push({id:uid(),name:data.name,start:data.start})}else{let old=state.records.find(r=>r.id===id);let row={...old,...data,id:id||uid(),type};if(type==='task')row.done=old?.done||false;if(id)state.records=state.records.map(r=>r.id===id?row:r);else state.records.push(row);selected=data.date;}closeModal();save();toast('Záznam uložen')});
+$('close').onclick=closeModal;$('cancel').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+$('prev').onclick=()=>setDate(shift(selected,-1));$('next').onclick=()=>setDate(shift(selected,1));$('today').onclick=()=>setDate(todayKey());$('dateInput').onchange=e=>setDate(e.target.value);
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.nav)setPage(d.nav);else if(d.add)openModal(d.add);else if(d.workout)openModal('workout',{},d.workout);else if(d.water){state.records.push({id:uid(),type:'water',date:selected,time:timeNow(),name:'Voda',ml:d.water});save();toast('Přidáno '+d.water+' ml vody')}else if(d.edit){let r=state.records.find(x=>x.id===d.edit);if(r)openModal(r.type,r)}else if(d.delete){if(confirm('Opravdu smazat tento záznam?')){state.records=state.records.filter(r=>r.id!==d.delete);save();toast('Záznam smazán')}}else if(d.archiveHabit){if(confirm('Ukončit tento návyk? Historie splnění zůstane v záloze.')){let h=state.habits.find(x=>x.id===d.archiveHabit);if(h)h.archived=true;save()}}else if(d.trend){trend=d.trend;render()}else if(d.export){let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Beezer_Life_zaloha_'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Záloha připravena')}else if(d.import)$('importFile').click()});
+document.addEventListener('change',e=>{let d=e.target.dataset;if(d.habit){state.checks[selected]??={};state.checks[selected][d.habit]=e.target.checked;save()}else if(d.task){let r=state.records.find(x=>x.id===d.task);if(r)r.done=e.target.checked;save()}else if(e.target.id==='historyFilter'){historyType=e.target.value;render()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='settingsForm')return;e.preventDefault();state.settings={...state.settings,...Object.fromEntries(new FormData(e.target))};settingsDirty=false;save();toast('Nastavení uloženo')});
+$('importFile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let v=JSON.parse(await f.text());if(!valid(v))throw Error('Neplatný formát');if(!confirm('Nahradit všechny aktuální záznamy touto zálohou?'))return;state={...blank(),...v,settings:{...blank().settings,...v.settings}};save();toast('Záloha obnovena')}catch(err){toast('Import se nezdařil: neplatný soubor Beezer Life.')}finally{e.target.value=''}};
+/* Garmin: read-only, session and received data remain in this tab's memory. */
+const HUB_URL='https://culjzcemwuyosgfhqlcz.supabase.co';
+const HUB_KEY='sb_publishable_1T6jOBkbBiJbVIXpqAZ2ng_rggnFFYd';
+let hubSession=null,garminBusy=false,garminMessage='',garminError=false;
+const garminDays=new Map();
+const liveOrigin=()=>location.origin==='https://beezer-app.github.io';
+function usableSession(){return !!hubSession&&Date.now()<hubSession.expiresAt-10000}
+function numberOrNull(...values){for(let v of values){if(typeof v==='number'&&Number.isFinite(v)&&v>=0)return v}return null}
+function normalizeGarmin(raw,date,sleepPayload){
+ let rows=Array.isArray(raw?.data)?raw.data:Array.isArray(raw)?raw:raw?.calendarDate?[raw]:[];
+ const d=rows.find(x=>x?.calendarDate===date);
+ if(!d)return null;
+ const num=numberOrNull,dist=num(d.movement?.steps?.distanceInMeters,d.totalDistanceMeters);
+ return {steps:num(d.movement?.steps?.value,d.totalSteps),distance:dist===null?null:dist/1000,active:num(d.calories?.burnedActive,d.activeKilocalories),total:num(d.calories?.burnedTotal,d.totalKilocalories),resting:num(d.heartRate?.restingValue,d.restingHeartRate),maxhr:num(d.heartRate?.maxValue,d.maxHeartRate),stress:num(d.stress?.avgLevel,d.averageStressLevel),battery:num(d.bodyBattery?.latestValue,d.bodyBattery?.endOfDayValue),sleep:(()=>{let sec=num(sleepPayload?.dailySleepDTO?.sleepTimeSeconds);return sec===null?null:sec/3600})()};
+}
+function garminCards(d){if(!d)return '';return '<div class="grid garmin-grid">'+[
+ ['Kroky','↗',d.steps,'kroků',0],['Vzdálenost','→',d.distance,'km',2],['Aktivní výdej','◉',d.active,'kcal',0],['Celkový výdej','◉',d.total,'kcal',0],['Klidový tep','♡',d.resting,'tep/min',0],['Max. tep','♡',d.maxhr,'tep/min',0],['Průměrný stres','◌',d.stress,'/100',0],['Body Battery','▥',d.battery,'/100',0]
+ ].map(([label,icon,value,unit,precision])=>metric(label,icon,value===null?'—':fmt(value,precision),unit,0,0,'Garmin Connect')).join('')+'</div>'}
+function garminHome(){
+ const d=usableSession()?garminDays.get(selected):null;
+ return `<section class="section panel garmin-panel">${header('Garmin Connect',button(usableSession()?'Otevřít Garmin':'Připojit Garmin','data-nav="garmin"','btn primary'))}
+ ${d?.values?garminCards(d.values):'<p class="muted" style="margin:0">Kroky, energetický výdej, tep, stres a Body Battery z hodinek.</p>'}
+ ${d?.values?'<p class="inline-note">Údaje z hodinek jsou oddělené od ručních záznamů.</p>':''}</section>`
+}
+function garminPage(){
+ if(!liveOrigin())return `<section class="panel">${header('Garmin Connect')}<div class="status">Garmin funguje pouze na publikované adrese Beezer. Otevři <a href="https://beezer-app.github.io/beezer-life/">Beezer Life na GitHub Pages</a>. Lokální deník funguje dál i v tomto souboru.</div></section>`;
+ const online=usableSession(),d=online?garminDays.get(selected):null;
+ const msg=garminMessage?`<div class="status" role="status" style="margin-top:12px;${garminError?'border-color:#9c4a59;color:#ffb0b9':''}">${esc(garminMessage)}</div>`:'';
+ if(!online)return `<div class="settingsgrid"><section class="panel"><div class="eyebrow">Beezer Hub</div><h2 style="margin-top:8px">Přihlášení ke Garminu</h2><p class="muted">Použij e-mail a heslo, které jsi nastavil v Supabase. Nejde o přihlašovací údaje Garminu.</p><form id="hubLogin" class="formgrid"><div class="field full"><label for="hubEmail">E-mail</label><input id="hubEmail" name="email" type="email" autocomplete="username" required></div><div class="field full"><label for="hubPassword">Heslo</label><input id="hubPassword" name="password" type="password" autocomplete="current-password" required></div><div class="full"><label class="row"><input type="checkbox" name="remember" value="yes" checked style="width:auto"> Zapamatovat přihlášení na tomto zařízení</label></div><div class="full"><button type="submit" class="btn primary" ${garminBusy?'disabled':''}>${garminBusy?'Přihlašuji…':'Přihlásit se a načíst Garmin'}</button></div></form>${msg}</section><section class="panel"><h2>Soukromí</h2><p class="muted">Tvé heslo se posílá pouze službě Supabase Auth. Klíč Garminu je na serveru. Na vlastním zařízení si můžeš přihlášení zapamatovat. Ruční deník se synchronizuje do soukromého cloudu.</p></section></div>`;
+ return `<section class="panel"><div class="row between wrap"><div><div class="eyebrow">Garmin Connect</div><h2 style="margin:5px 0">Denní souhrn</h2><div class="small">Přihlášený účet Beezer Hub · ${esc(selected)}</div></div><div class="row wrap"><button class="btn primary" data-garmin-sync ${garminBusy?'disabled':''}>${garminBusy?'Načítám…':'↻ Synchronizovat Garmin'}</button><button class="btn subtle" data-hub-logout>Odhlásit</button></div></div>${msg}${d?'<p class="inline-note">Naposledy načteno: '+esc(d.at)+'</p>':''}</section><section class="section">${d?.values?garminCards(d.values):empty(d?'Garmin nemá pro tento den dostupné údaje':'Vyber den a synchronizuj','Záznamy se zobrazí po úspěšném načtení.')}</section><p class="inline-note">Tento přehled nezapočítává výdej do jídelního cíle ani nepřepisuje ruční záznamy. Chybějící údaje jsou zobrazeny pomlčkou. Spánek, HRV a jednotlivé aktivity budou vyžadovat další rozšíření serverové funkce.</p>`
+}
+async function hubLogin(form){
+ if(garminBusy)return;
+ const data=new FormData(form),email=String(data.get('email')||'').trim(),password=String(data.get('password')||'');
+ garminBusy=true;garminMessage='';garminError=false;render();
+ try{
+  const response=await fetch(HUB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:HUB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password}),cache:'no-store'});
+  if(!response.ok)throw Error(response.status===400||response.status===401?'Přihlášení se nezdařilo. Zkontroluj e-mail a heslo.':'Přihlášení selhalo (HTTP '+response.status+').');
+  const r=await response.json();
+  if(typeof r.access_token!=='string')throw Error('Chybí přihlašovací token.');
+  hubSession={token:r.access_token,refresh:r.refresh_token,userId:r.user?.id,remember:data.get('remember')==='yes',expiresAt:Date.now()+1000*(Number(r.expires_in)||3600)};
+  rememberSession();cloudConflict=null;garminMessage='Přihlášení proběhlo úspěšně.';
+ }catch(e){garminError=true;garminMessage=e instanceof TypeError?'Nepodařilo se kontaktovat Beezer Hub. Zkontroluj internet a adresu projektu.':String(e.message||'Přihlášení selhalo.')}
+ finally{garminBusy=false;render()}
+ if(usableSession()){await cloudSync();await syncGarmin()}
+}
+async function syncGarmin(){
+ if(garminBusy)return;
+ if(!usableSession()){hubSession=null;garminDays.clear();garminMessage='Přihlas se znovu.';garminError=true;render();return}
+ const date=selected,token=hubSession.token;
+ garminBusy=true;garminMessage='';garminError=false;if(!settingsDirty&&!activeModal)render();
+ try{
+  const response=await fetch(HUB_URL+'/functions/v1/garmin-sync',{method:'POST',headers:{apikey:HUB_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({date}),cache:'no-store'});
+  if(response.status===401){hubSession=null;rememberSession();garminDays.clear();throw Error('Přihlášení vypršelo nebo server token odmítl. Přihlas se znovu.')}
+  if(response.status===403)throw Error('Přístup zamítnut (403). Zkontroluj nastavení BEEZER_OWNER_ID.');
+  if(!response.ok)throw Error('Server Garminu vrátil chybu HTTP '+response.status+'. Zkus synchronizaci později nebo ověř nasazení funkce.');
+  const payload=await response.json();
+  if(!payload.success||payload.date!==date)throw Error('Server nevrátil platný denní souhrn.');
+  if(hubSession?.token!==token)return;
+  const values=normalizeGarmin(payload.summary,date,payload.sleep);
+  garminDays.set(date,{values,at:new Date().toLocaleString('cs-CZ')});
+  garminMessage=values?'Denní souhrn byl načten.':'Garmin pro vybrané datum nevrátil záznam. Zkontroluj synchronizaci hodinek.';
+ }catch(e){garminError=true;garminMessage=e instanceof TypeError?'Nepodařilo se spojit s funkcí Garmin. Zkontroluj internet, nasazení a povolenou adresu webu.':String(e.message||'Synchronizace selhala.')}
+ finally{garminBusy=false;if(!settingsDirty&&!activeModal)render();if(usableSession())loadGarminHistory()}
+}
+document.addEventListener('submit',e=>{if(e.target.id!=='hubLogin')return;e.preventDefault();hubLogin(e.target)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-garmin-sync'))syncGarmin();if(b.hasAttribute('data-hub-logout')){hubSession=null;rememberSession();cloudConflict=null;cloudStatus('Odhlášeno; deník zůstává místní');garminDays.clear();historyAttempt='';historyMessage='';garminMessage='Odhlášeno.';garminError=false;render()}});
+
+/* Local approximate energy estimates. All values are editable; no dietary recommendation. */
+const normalizeText=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/(\d),(\d)/g,'$1.$2');
+const hasValue=v=>v!==''&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=0;
+const explicitKcal=s=>{let m=normalizeText(s).match(/(\d+(?:\.\d+)?)\s*kcal\b/);return m?Number(m[1]):null};
+const roundEnergy=v=>Math.round(v/5)*5;
+// [Czech word stems, kcal/100 g or ml, ordinary serving g/ml, piece g, bowl/plate g]
+const foodCatalog=[
+[/\b(?:svickov|gulas|rajska|koprovk)\w*/,160,350,350,400],
+[/\b(?:smazeny syr|smazak|riz[e k]ek|rizek|rizky|rizku)\b/,250,150,150,180],
+[/\b(?:bramborovy salat|bramboroveho salatu)\b/,170,150,150,250],
+[/\b(?:testovinovy salat|testovinoveho salatu)\b/,150,250,250,350],
+[/\b(?:ovesna kase|ovesne kase|ovesnou kasi|porridge)\b/,110,250,250,300],
+[/\b(?:bramborova kase|bramborove kase|bramborovou kasi)\b/,100,180,180,250],
+[/\b(?:michana vejce|michanych vajec|omelet)\w*/,155,150,60,200],
+[/\b(?:vajec|vajick|vejce|vejci)\w*/,145,55,55,150],
+[/\b(?:rohlik|housk|baget)\w*/,285,50,50,120],
+[/\b(?:chleb|toast|topink)\w*/,250,50,50,120],
+[/\b(?:banan)\w*/,89,120,120,200],
+[/\b(?:jablk|jablek|hrusk|hrusek)\w*/,55,170,170,250],
+[/\b(?:mandarink|pomeranc)\w*/,48,130,130,250],
+[/\b(?:jahod|boruvk|malin|lesni ovoce)\w*/,45,120,15,200],
+[/\b(?:jogurt|skyr|kefir)\w*/,75,150,150,250],
+[/\b(?:tvaroh|cottage)\w*/,105,150,150,250],
+[/\b(?:mleko|mleka|mlekem)\b/,49,250,250,250],
+[/\b(?:ovesne vlocky|vlocek|vlocky|musli|granola)\b/,380,50,50,70],
+[/\b(?:ryze|ryzi|ryz[ei])\b/,130,180,180,250],
+[/\b(?:testovin|spaget|makaron)\w*/,155,200,200,300],
+[/\b(?:brambor)\w*/,85,200,80,300],
+[/\b(?:hranol|krokety)\w*/,310,150,150,200],
+[/\b(?:kure|kureci|kruti|kruta)\w*/,165,150,150,180],
+[/\b(?:hovezi|veprove|veprov)\w*/,220,150,150,200],
+[/\b(?:losos|ryb[ay]|tunak|tunakem)\w*/,180,150,150,180],
+[/\b(?:sunka|sunky|sunkou|sunce)\b/,110,50,20,100],
+[/\b(?:salam|klobas|parek|parky|parku)\w*/,300,80,60,100],
+[/\b(?:syr|syra|syrem|eidam|gouda|mozzarella)\w*/,310,50,25,100],
+[/\b(?:maslo|masla|maslem)\b/,720,10,10,15],
+[/\b(?:olej|olivovy olej)\w*/,880,10,10,15],
+[/\b(?:orech|mandl|kesu)\w*/,600,30,5,50],
+[/\b(?:cokolad|susenk|oplatk)\w*/,510,35,20,80],
+[/\b(?:kolac|buchta|koblih|croissant)\w*/,360,80,80,150],
+[/\b(?:pizza|pizzy|pizzu)\b/,245,300,120,300],
+[/\b(?:burger|hamburger)\w*/,245,250,250,300],
+[/\b(?:sendvic|sandwich|bageta plnena)\w*/,230,180,180,250],
+[/\b(?:polevk|vyvar|bramborack|gulasovka)\w*/,65,300,300,350],
+[/\b(?:salat|zelenin|okurk|rajcat|rajce|mrkev|paprik|brokolic)\w*/,35,150,100,250],
+[/\b(?:cocka|cocky|fazole|cizrna|hrach)\w*/,130,180,180,250],
+[/\b(?:proteinovy napoj|proteinovy shake|protein)\w*/,120,150,150,250],
+[/\b(?:dzus|juice)\w*/,45,250,250,250],
+[/\b(?:cola|kofola|limonad)\w*/,42,250,250,250],
+[/\b(?:pivo|piva|pivko)\b/,43,500,500,500],
+[/\b(?:vino|vina)\b/,80,150,150,150],
+[/\b(?:voda|vody|neslazeny caj|caj|espresso|cerna kava|kava)\b/,0,250,250,250],
+[/\b(?:cukr|med)\w*/,390,10,5,15]
+];
+function portionInfo(s){s=normalizeText(s);const u='(?:mis(?:ka|ky|ku|ek|ce)|talir(?:e|u)?|porc(?:e|i)|kus(?:y|u)?|ks|plat(?:ek|ky|ku)|krajic(?:e|u)?|sklenic(?:e|i)|hrnek|hrnky|lzic(?:e|i)|lzi(?:cka|cky|cek)|hrst(?:i)?)';
+ let m=s.match(/\b(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/);if(m)return {g:Number(m[1])*(['kg','l'].includes(m[2])?1000:1),count:1,unit:m[2]};
+ m=s.match(new RegExp('(?:\\b(\\d+(?:\\.\\d+)?|pul|polovina|dva|dve|tri|ctyri|jeden|jedna|jedno)\\s*)?\\b('+u+')\\b'));if(m){let count=({pul:.5,polovina:.5,dva:2,dve:2,tri:3,ctyri:4,jeden:1,jedna:1,jedno:1})[m[1]]??(m[1]?Number(m[1]):1);return {count,unit:m[2]}}
+ m=s.match(/^\s*(\d+(?:\.\d+)?|pul|polovina|dva|dve|tri|ctyri|jeden|jedna|jedno)\s+/);if(m)return {count:({pul:.5,polovina:.5,dva:2,dve:2,tri:3,ctyri:4,jeden:1,jedna:1,jedno:1})[m[1]]??Number(m[1]),unit:'ks'};return null;
+}
+function foodMatch(s){return foodCatalog.find(a=>a[0].test(s))}
+function foodEstimate(r){
+ const name=normalizeText(r.name),note=normalizeText(r.note),explicit=explicitKcal(name+' '+note);if(explicit!==null)return {value:explicit,source:'z poznámky'};
+ if(r.type==='water'){let a=foodMatch(name);return a&&hasValue(r.ml)?{value:roundEnergy(a[1]*Number(r.ml)/100),source:'odhad nápoje'}:{value:null,source:'neznámý nápoj'}}
+ const split=s=>s.split(/\s*(?:[+;,\n]|\ba\b|\bs\b)\s*/).filter(Boolean);
+ let parts=split(name);if(parts.length===1&&!foodMatch(parts[0]||'')&&foodMatch(note)&&/^(jidlo|snidane|obed|vecere|svacina|ostatni)$/.test(name))parts=split(note);
+ // A serving written separately applies to a single named item. Never replicate the entire meal weight.
+ const noteParts=split(note),notePortion=portionInfo(note),knownParts=parts.filter(p=>foodMatch(p));
+ if(note&&parts!==noteParts&&knownParts.length&&noteParts.some(p=>foodMatch(p)&&!parts.some(q=>foodMatch(q)===foodMatch(p)))){
+  for(const p of noteParts)if(foodMatch(p)&&!parts.some(q=>foodMatch(q)===foodMatch(p)))parts.push(p);
+ }
+ let total=0,known=0,unknown=0,assumptions=[];
+ for(let p of parts){let a=foodMatch(p);if(!a){unknown++;continue}
+  let po=portionInfo(p)|| (parts.length===1?notePortion:null),g=parts.length===1&&Number(r.grams)>0?Number(r.grams):po?.g;
+  if(g==null){const count=po?.count??1,u=po?.unit||'';let serving=/^(mis|talir)/.test(u)?a[4]:/^(ks|kus|plat|krajic)/.test(u)?a[3]:/^lzi/.test(u)?(/lzi[cč]k/.test(u)?5:15):/^hrst/.test(u)?30:/^(sklen|hrn)/.test(u)?250:a[2];g=serving*count}
+  if(!Number.isFinite(g)||g<0){unknown++;continue}total+=g*a[1]/100;known++;assumptions.push(p+' ≈ '+Math.round(g)+' g/ml');
+ }
+ return {value:known?roundEnergy(total):null,source:unknown?'částečný odhad · '+unknown+' nerozpoznáno':'odhad porce',partial:!!unknown,detail:assumptions.join('; ')};
+}
+function workoutEstimate(r){
+ const s=normalizeText([r.name,r.kind,r.note].filter(Boolean).join(' ')),explicit=explicitKcal(s);if(explicit!==null)return {value:explicit,source:'z poznámky'};
+ let kg=currentWeight(r.date||selected);
+ if(!(kg>0))return {value:null,source:'doplň hmotnost v Režimu nebo Nastavení'};
+ let mins=Number(r.minutes);if(!mins){let m=s.match(/(\d+(?:\.\d+)?)\s*(?:min\w*|m\b)/);let h=s.match(/(\d+(?:\.\d+)?)\s*(?:hod\w*|h\b)/);mins=(m?Number(m[1]):0)+(h?60*Number(h[1]):0)}
+ let met=null,walking=/\b(?:chuz|chodi|prochaz|krok|prechaz)\w*/.test(s);
+ if(walking)met=/\b(?:rychl|svizn)\w*/.test(s)?4.8:3.5;
+ else if(/air\s?bike|rotoped|spinning|ergometr/.test(s))met=6.8;
+ else if(/\b(?:beh|behal|bezecky|klus)\w*/.test(s))met=8;
+ else if(/\b(?:hokej|brusl)\w*/.test(s))met=7;
+ else if(/\b(?:silov|posil|bench|drep|cinky|fitness)\w*/.test(s))met=3.5;
+ else if(/\b(?:kolo|cykl|bicykl)\w*/.test(s))met=6;
+ else if(/\b(?:mobilit|strecing|stretch|joga)\w*/.test(s))met=2.3;
+ else if(/\b(?:plav|plavani)\w*/.test(s))met=6;
+ else if(/\b(?:kardio|hiit|interval)\w*/.test(s))met=6;
+ if(!mins&&walking){let dist=Number(r.distance);if(!dist){let d=s.match(/(\d+(?:\.\d+)?)\s*km\b/);dist=d?Number(d[1]):0}let steps=Number(r.steps);if(!steps){let k=s.match(/(\d+(?:\.\d+)?)\s*krok\w*/);steps=k?Number(k[1]):0}if(!dist&&steps)dist=steps*.00072;if(dist>0)mins=dist/4.5*60}
+ if(!(mins>0)||!met)return {value:null,source:'doplň druh a délku aktivity'};
+ if(r.rpe&&Number(r.rpe)<=3&&met>4)met*=.8;if(r.rpe&&Number(r.rpe)>=8&&met>4)met*=1.2;
+ return {value:roundEnergy(Math.max(0,met-1)*kg*mins/60),source:'odhad aktivního výdeje',detail:Math.round(mins)+' min · '+kg+' kg · orientační intenzita'};
+}
+function energyOf(r){if(hasValue(r.kcal))return {value:Number(r.kcal),source:'ručně'};return r.type==='workout'?workoutEstimate(r):foodEstimate(r)}
+function energyStats(list){let sum=0,known=0,estimated=0,missing=0;for(let r of list){let e=energyOf(r);if(e.value!==null){known++;sum+=e.value;if(e.source!=='ručně')estimated++}if(e.value===null||e.partial)missing++}return {sum,known,estimated,missing}}
+function energyValue(s){return s.known?(s.estimated?'≈ ':'')+fmt(s.sum):'—'}
+function energyCaption(s){return (s.estimated?s.estimated+' odhadů · ':'')+(s.missing?s.missing+' neúplných záznamů':'součet záznamů')}
+function energyLabel(r){let e=energyOf(r);return e.value===null?'kcal neodhadnuty':(e.source==='ručně'?'':'≈ ')+fmt(e.value)+' kcal · '+e.source}
+function intakeStats(records=day()){return energyStats(records.filter(r=>r.type==='food'||r.type==='water'))}
+function expenditureMetric(){let g=usableSession()?garminDays.get(selected)?.values:null;let s=energyStats(of('workout'));return metric('Aktivní výdej','↗',g?.active!=null?fmt(g.active):energyValue(s),'kcal',0,0,g?.active!=null?'Garmin · ruční pohyb se nepřičítá':energyCaption(s)+' · bez klidového výdeje')}
+function formEnergyPreview(){if(!activeModal||!['food','water','workout'].includes(activeModal.type))return;let el=$('estimatePreview');if(!el)return;let r={...Object.fromEntries(new FormData($('form'))),type:activeModal.type},e=energyOf(r);el.textContent=e.value===null?'Kalorie zatím nelze odhadnout: '+e.source:(e.source==='ručně'?'Ručně: ':'Orientačně ≈ ')+fmt(e.value)+' kcal · '+e.source+(e.detail?' · '+e.detail:'');}
+
+/* One private cloud snapshot per account, optimistic revision checking. */
+const CLOUD_BASE='beezer-life-cloud-base-v1',AUTH_CACHE='beezer-life-session-v1';
+let cloudBusy=false,cloudTimer=null,cloudConflict=null,cloudMessage='Přihlas se pro automatické ukládání',cloudBase=null;
+function stable(v){if(Array.isArray(v))return '['+v.map(stable).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';return JSON.stringify(v)}
+const snapshot=()=>JSON.parse(JSON.stringify(state));
+function readBase(){try{const b=JSON.parse(localStorage.getItem(CLOUD_BASE)||'null');return b?.owner===hubSession?.userId&&valid(b.data)?b:null}catch{return null}}
+function markBase(row){cloudBase={owner:hubSession.userId,revision:row.revision,data:row.data};try{localStorage.setItem(CLOUD_BASE,JSON.stringify(cloudBase))}catch{}}
+function rememberSession(){try{localStorage.removeItem(AUTH_CACHE);sessionStorage.removeItem(AUTH_CACHE);if(hubSession?.userId&&hubSession?.refresh)(hubSession.remember?localStorage:sessionStorage).setItem(AUTH_CACHE,JSON.stringify(hubSession))}catch{}}
+function cloudReady(){return liveOrigin()&&usableSession()&&typeof hubSession?.userId==='string'}
+function cloudBanner(){let c=cloudConflict;return '<section class="section panel"><div class="row between wrap"><div><h2 style="margin:0">Cloudový deník</h2><p class="small" id="cloudText" role="status">'+esc(cloudMessage)+'</p></div><div class="row wrap">'+(cloudReady()?'<button class="btn" data-cloud-sync>↻ Načíst / uložit</button>':'<button class="btn primary" data-nav="garmin">Přihlásit se</button>')+'</div></div>'+(c?'<p class="status">Na tomto zařízení i v cloudu jsou rozdílné změny. Nic nebylo přepsáno. Nejdřív si případně ulož zálohu.</p><div class="row wrap"><button class="btn" data-cloud-resolve="remote">Převzít cloudový deník</button><button class="btn" data-cloud-resolve="local">Uložit zdejší deník do cloudu</button><button class="btn" data-export="1">Export zdejšího deníku</button></div>':'')+'</section>'}
+function cloudStatus(msg){cloudMessage=msg;let el=$('cloudText');if(el)el.textContent=msg;let mini=$('cloudMini');if(mini)mini.textContent=msg;let foot=$('saveStatus');if(foot&&storageOK)foot.textContent=msg+' · v1.3'}
+function scheduleCloud(delay=400){if(!cloudReady()||cloudConflict)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSync(),delay)}
+async function cloudRequest(method,query='',body){let session=hubSession;if(!cloudReady())throw Error('Přihlas se znovu.');let res=await fetch(HUB_URL+'/rest/v1/beezer_life_state'+query,{method,headers:{apikey:HUB_KEY,Authorization:'Bearer '+session.token,'Content-Type':'application/json',Prefer:'return=representation'},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store'});if(!res.ok){if(res.status===404||res.status===400)throw Error('Cloudová tabulka zatím není připravena. Spusť SQL v Supabase.');throw Error('Cloud HTTP '+res.status+' – místní zápis zůstává uložen.')}if(hubSession?.token!==session.token)throw Error('Přihlášení bylo změněno.');return res.json()}
+async function cloudRead(){const rows=await cloudRequest('GET','?select=user_id,revision,data&user_id=eq.'+encodeURIComponent(hubSession.userId));let row=rows[0];if(row&&(!valid(row.data)||!Number.isInteger(row.revision)))throw Error('Neplatný cloudový deník. Nic nepřepisuji.');return row||null}
+async function cloudWrite(row,data){let rows;if(row){rows=await cloudRequest('PATCH','?user_id=eq.'+encodeURIComponent(hubSession.userId)+'&revision=eq.'+row.revision,{data,revision:row.revision+1,updated_at:new Date().toISOString()})}else{rows=await cloudRequest('POST','',{user_id:hubSession.userId,revision:1,data})}if(!rows.length)throw Error('Cloud se mezitím změnil. Zkus znovu načíst.');return rows[0]}
+function installCloud(row){state={...blank(),...row.data,settings:{...blank().settings,...row.data.settings}};try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch{storageOK=false}markBase(row);render()}
+async function cloudSync(choice){if(cloudBusy||!cloudReady()||(!choice&&cloudConflict))return;
+ cloudBusy=true;cloudStatus('Synchronizuji deník…');let again=false;
+ try{
+  let row=await cloudRead(),local=snapshot(),base=readBase();const same=(a,b)=>stable(a)===stable(b);
+  if(choice&&(!cloudConflict||!row||row.revision!==cloudConflict.revision)){cloudConflict=null;render();throw Error('Cloud se mezitím změnil. Znovu porovnej změny.')}
+  if(!row){let saved=await cloudWrite(null,local);markBase(saved);again=!same(state,local)}
+  else if(choice==='remote'){cloudConflict=null;installCloud(row)}
+  else if(choice==='local'){let saved=await cloudWrite(row,local);cloudConflict=null;markBase(saved);again=!same(state,local);render()}
+  else if(same(local,row.data)){markBase(row)}
+  else if(base&&same(local,base.data)){if(activeModal||settingsDirty){again=true;cloudStatus('Cloud čeká na dokončení zápisu');return}installCloud(row)}
+  else if(base&&same(row.data,base.data)){let saved=await cloudWrite(row,local);markBase(saved);again=!same(state,local)}
+  else if(!base&&same(local,blank())){if(activeModal||settingsDirty){again=true;return}installCloud(row)}
+  else{cloudConflict=row;cloudStatus('Rozdílné místní a cloudové změny');render();return}
+  cloudStatus(again?'Čekají další změny':'✓ Deník uložen v cloudu');
+ }catch(e){cloudStatus(String(e.message||'Cloud není dostupný. Zápis zůstává zde.'))}
+ finally{cloudBusy=false;if(again)scheduleCloud(1000)}
+}
+async function restoreSession(){try{let cached=JSON.parse(sessionStorage.getItem(AUTH_CACHE)||localStorage.getItem(AUTH_CACHE)||'null');if(!cached?.refresh||!liveOrigin())return;if(cached.expiresAt>Date.now()+10000){hubSession=cached}else{hubSession=cached;const response=await fetch(HUB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:HUB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cached.refresh}),cache:'no-store'});if(!response.ok){if(response.status===400||response.status===401){hubSession=null;rememberSession()}throw Error('Přihlášení nelze obnovit')}let r=await response.json();hubSession={token:r.access_token,refresh:r.refresh_token,userId:r.user?.id||cached.userId,remember:cached.remember,expiresAt:Date.now()+1000*(Number(r.expires_in)||3600)};rememberSession()}render();await cloudSync();if(usableSession())await syncGarmin()}catch{cloudStatus('Cloud není dostupný; deník je zatím místní')}}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-cloud-sync')){if(!cloudConflict)cloudSync()}if(b.dataset.cloudResolve){let action=b.dataset.cloudResolve;if(confirm(action==='remote'?'Převzít cloudový deník? Neuložené místní změny budou nahrazeny.':'Přepsat cloud místním deníkem? Jiné změny v cloudu budou nahrazeny.'))cloudSync(action)}});
+window.addEventListener('focus',()=>scheduleCloud(50));window.addEventListener('online',()=>scheduleCloud(50));
+setInterval(()=>{if(usableSession()&&selected===todayKey()&&!activeModal&&page!=='settings'&&!garminBusy)syncGarmin()},300000);
+setInterval(async()=>{if(hubSession&&!usableSession()){if(hubSession.refresh){await restoreSession()}else{hubSession=null;cloudStatus('Přihlášení vypršelo; zápisy jsou místní')}}else scheduleCloud(0)},30000);
+
+/* Dashboard 1.3: private profile lives in the existing authenticated journal, not the public source. */
+let settingsDirty=false,historyBusy=false,historyAttempt='',historyMessage='';
+const positive=v=>Number.isFinite(Number(v))&&Number(v)>0?Number(v):null;
+const currentWeight=(date=selected)=>positive(sorted(state.records.filter(r=>r.type==='body'&&r.date<=date&&positive(r.weight)))[0]?.weight)??(date>=String(state.settings.profileDate||'')?positive(state.settings.estimateWeight):null);
+const bmiFor=(weight,height)=>positive(weight)&&positive(height)?weight/((height/100)**2):null;
+function profileNeeds(c=state.settings,weight=currentWeight(todayKey())){
+ const a=positive(c.age),h=positive(c.height),w=positive(weight),factor={'Sedavá':1.2,'Aktivní':1.55,'Velmi aktivní':1.725}[c.activityLevel];
+ if(!a||a<18||a>80||!h||h<120||h>220||!w||w<40||w>300||!factor||!['Muž','Žena'].includes(c.sex))return null;
+ const resting=10*w+6.25*h-5*a+(c.sex==='Muž'?5:-161),maintenance=resting*factor;
+ const bmi=bmiFor(w,h),goal=positive(c.goalWeight);
+ // A conservative planning estimate, not a daily demand to eat less. No reduction for normal BMI or a non-loss goal.
+ return {resting,maintenance,suggested:goal&&goal<w&&bmi>=25?Math.ceil(Math.max(resting,maintenance-300,1800)/50)*50:null};
+}
+function dashGoal(k){const defaults={water:2,sleep:7,steps:8000,movement:30};return positive(state.settings[k])??defaults[k]??null}
+function energyGoal(){return positive(state.settings.calories)??profileNeeds()?.suggested??null}
+function dailyGarmin(date=selected){return usableSession()?garminDays.get(date)?.values:null}
+function sleepFor(date=selected){
+ const rows=state.records.filter(r=>r.date===date&&r.type==='sleep'&&positive(r.hours));
+ if(rows.length)return {hours:sum(rows,'hours'),source:'Ruční záznam'};
+ const g=dailyGarmin(date);
+ return g?.sleep!=null&&g.sleep>0?{hours:g.sleep,source:'Garmin'}:{hours:null,source:'Bez záznamu'};
+}
+function fmtHours(x){if(x==null)return '—';const m=Math.round(x*60);return Math.floor(m/60)+' h '+(m%60?m%60+' min':'')}
+function dashMetric(label,value,unit,caption,status='',ratio=null,icon=''){
+ const kind=status==='Splněno'?'good':status==='Pod cílem'?'warn':'neutral';
+ const bar=ratio===null?'':`<div class="dash-progress" aria-label="Plnění cíle"><i style="width:${Math.max(0,Math.min(100,ratio*100))}%"></i></div>`;
+ return `<article class="metric dash-metric"><div class="metric-top"><span>${esc(label)}</span><span class="metric-ico">${esc(icon)}</span></div><div class="value">${esc(value)} <span class="unit">${esc(unit)}</span></div>${bar}<small>${esc(caption)}</small>${status?'<span class="dash-status '+kind+'">'+esc(status)+'</span>':''}</article>`;
+}
+function targetMetric(label,actual,target,unit,icon,precision=0,source=''){
+ const now=selected===todayKey(),past=selected<todayKey();
+ let known=actual!=null,ratio=known&&target?actual/target:null;
+ let status=!known?'Bez záznamu':target&&actual>=target?'Splněno':target?(past?'Pod cílem':now?'Průběžně':''):'';
+ return dashMetric(label,known?fmt(actual,precision):'—',unit,(target?'Cíl '+fmt(target,precision)+' '+unit:'Bez cíle')+(source?' · '+source:''),status,ratio,icon);
+}
+function balance(date=selected){
+ const records=state.records.filter(r=>r.date===date), food=records.filter(r=>r.type==='food'),intake=intakeStats(records),g=dailyGarmin(date);
+ // Require at least one recognized food, not just water. Never use activity calories as total expenditure.
+ const hasFood=food.some(r=>energyOf(r).value!==null);
+ return {intake,total:g?.total??null,value:hasFood&&g?.total>0&&intake.missing===0?intake.sum-g.total:null,hasFood};
+}
+const signedKcal=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v));
+function balanceMetric(){
+ const b=balance(),today=selected===todayKey(),goal=energyGoal();
+ let caption=b.total==null?'Čeká na celkový výdej Garminu':!b.hasFood?'Čeká na zápis jídla':b.intake.missing?'Neúplné záznamy · bilanci nelze posoudit':'Příjem '+fmt(b.intake.sum)+' · Garmin celkem '+fmt(b.total)+' kcal';
+ return dashMetric('Energetická bilance',b.value===null?'—':'≈ '+signedKcal(b.value),'kcal',caption,b.value===null?'Nedostatek dat':today?'Zatím · den ještě běží':'Odhad za zapsané jídlo',null,'◈');
+}
+function weightMetric(){
+ let w=currentWeight(),c=state.settings,goal=positive(c.goalWeight),start=positive(c.startWeight);
+ let ratio=w&&start&&goal&&start>goal?(start-w)/(start-goal):null;
+ let caption=w&&goal?'Cíl '+fmt(goal,1)+' kg'+(w>goal?' · rozdíl '+fmt(w-goal,1)+' kg':''):'Zadej hmotnost a cíl v Nastavení';
+ return dashMetric('Hmotnost',w?fmt(w,1):'—','kg',caption,w&&start?(w===start?'Výchozí hodnota':'Od začátku '+(w-start>0?'+':'')+fmt(w-start,1)+' kg'):'',ratio,'⚖');
+}
+function profilePanel(){
+ const c=state.settings,w=currentWeight(todayKey()),bmi=bmiFor(w,positive(c.height)),p=profileNeeds(c,w);
+ return `<section class="panel"><div class="sectionhead"><h2>Osobní profil</h2></div><p class="small">Stačí nastavit jednou. Profil se ukládá do tvého soukromého deníku a synchronizuje mezi zařízeními.</p><details class="section"><summary class="small">Vložit připravený profil</summary><div class="field" style="margin-top:8px"><label for="profileCode">Kód profilu</label><input id="profileCode" type="text" autocomplete="off" placeholder="Vlož kód z chatu"><button class="btn" data-profile-code>Vyplnit profil</button></div></details><form id="profileForm"><div class="formgrid">
+ ${inputField('age','Věk (let)','number',{value:c.age??'',min:18,max:80,step:1,required:true})}
+ ${inputField('height','Výška (cm)','number',{value:c.height??'',min:120,max:220,step:.1,required:true})}
+ ${inputField('estimateWeight','Aktuální hmotnost (kg)','number',{value:w??'',min:40,max:300,step:.1,required:true})}
+ ${inputField('goalWeight','Cílová hmotnost (kg)','number',{value:c.goalWeight??'',min:40,max:300,step:.1})}
+ ${inputField('sex','Pohlaví pro odhad výdeje','text',{value:c.sex??'',choices:['Muž','Žena']})}
+ ${inputField('activityLevel','Obvyklá aktivita','text',{value:c.activityLevel??'Aktivní',choices:['Sedavá','Aktivní','Velmi aktivní']})}
+ ${inputField('sleep','Cíl spánku (h)','number',{value:dashGoal('sleep'),min:5,max:12,step:.25,required:true})}
+ ${inputField('water','Cíl pití (l)','number',{value:dashGoal('water'),min:.5,max:4,step:.1,required:true})}
+ ${inputField('steps','Cíl kroků','number',{value:dashGoal('steps'),min:0,max:50000,step:100})}
+ ${inputField('movement','Cíl pohybu (min)','number',{value:dashGoal('movement'),min:0,max:300,step:5})}
+ </div><div class="status" id="profilePreview" role="status">${profilePreviewText(c,w)}</div><div class="form-actions"><button type="submit" class="btn primary">Uložit profil</button></div></form><p class="inline-note">BMI je orientační. Odhad energie vychází z Mifflin–St Jeor a hrubé úrovně aktivity. Potřeby se liší; nepoužívej jej jako příkaz k vynechávání jídla. Cíl kalorií lze upravit v kartě Vlastní cíle.</p></section>`
+}
+function profilePreviewText(c,w){
+ const bmi=bmiFor(w,positive(c.height)),p=profileNeeds(c,w);
+ let lines=[bmi?'BMI ≈ '+fmt(bmi,1):'Doplň výšku a hmotnost'];
+ if(p){lines.push('Klidový výdej ≈ '+fmt(p.resting)+' kcal/den','Udržovací odhad ≈ '+fmt(p.maintenance)+' kcal/den');if(p.suggested)lines.push('Orientační plán ≈ '+fmt(p.suggested)+' kcal/den')}
+ return esc(lines.join(' · '));
+}
+function updateProfilePreview(form){let data=Object.fromEntries(new FormData(form)),el=$('profilePreview');if(el)el.innerHTML=profilePreviewText(data,positive(data.estimateWeight))}
+function weeklyData(){
+ const end=selected>=todayKey()?shift(todayKey(),-1):selected,dates=Array.from({length:7},(_,i)=>shift(end,i-6));
+ let items=dates.map(date=>({date,b:balance(date),sleep:sleepFor(date),water:state.records.filter(r=>r.date===date&&r.type==='water'),g:dailyGarmin(date)}));
+ return {dates,items};
+}
+function weeklyPanel(){
+ const {items,dates}=weeklyData(),all=items.filter(x=>x.b.value!==null),sl=items.filter(x=>x.sleep.hours!=null),wa=items.filter(x=>x.water.length),st=items.filter(x=>x.g?.steps!=null);
+ const avg=(a,f)=>a.length?a.reduce((s,x)=>s+f(x),0)/a.length:null;
+ const avb=avg(all,x=>x.b.value),avs=avg(sl,x=>x.sleep.hours),avw=avg(wa,x=>sum(x.water,'ml')/1000),avst=avg(st,x=>x.g.steps);
+ const dataItem=(label,v,unit,count)=>`<div class="weekly-stat"><span class="small">${esc(label)}</span><b>${esc(v)} <small>${esc(unit)}</small></b><small>${count}/7 dnů s daty</small></div>`;
+ const weightRows=sorted(state.records.filter(r=>r.type==='body'&&positive(r.weight)&&r.date<=selected)).slice(0,14).reverse();
+ let trendHtml=weightRows.length>1?weightChart(weightRows):'<p class="small">Trend hmotnosti: po alespoň dvou váženích.</p>';
+ return `<section class="section panel"><div class="sectionhead"><div><h2>Posledních 7 dokončených dnů</h2><div class="small">${esc(dates[0])} – ${esc(dates[6])}</div></div><button class="btn" data-garmin-history ${historyBusy||!usableSession()?'disabled':''}>${historyBusy?'Načítám…':'↻ Načíst Garmin'}</button></div><div class="weekly-grid">
+ ${dataItem('Bilance · odhad',avb===null?'—':'≈ '+signedKcal(avb),'kcal/den',all.length)}
+ ${dataItem('Spánek',avs===null?'—':fmtHours(avs),'',sl.length)}
+ ${dataItem('Pití',avw===null?'—':fmt(avw,2),'l/den',wa.length)}
+ ${dataItem('Kroky',avst===null?'—':fmt(avst),'kroků/den',st.length)}
+ </div><p class="inline-note">Průměry pouze ze dnů s údaji. Jídla mohou být nezapsaná; bilance není důkaz skutečného deficitu. Dnešek do průměru nepočítáme. ${esc(historyMessage)}</p>${trendHtml}</section>`
+}
+function weightChart(rows){
+ const vals=rows.map(r=>Number(r.weight)),mn=Math.min(...vals)-.5,mx=Math.max(...vals)+.5,pts=vals.map((v,i)=>[12+i*296/(vals.length-1),8+(mx-v)/(mx-mn)*62]);
+ return `<div class="weight-trend"><div class="row between"><b>Trend hmotnosti</b><span class="small">${fmt(vals[0],1)} → ${fmt(vals.at(-1),1)} kg</span></div><svg viewBox="0 0 320 78" role="img" aria-label="Trend zaznamenané hmotnosti"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#36b9ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.5" fill="#36b9ff"/>').join('')}</svg><div class="row between small"><span>${esc(rows[0].date)}</span><span>${esc(rows.at(-1).date)}</span></div></div>`
+}
+function dashboard13(){
+ const g=dailyGarmin(),waterRows=of('water'),s=sleepFor(),x=of('workout'),intake=intakeStats(),w=currentWeight(),bmi=bmiFor(w,positive(state.settings.height)),goal=energyGoal();
+ let steps=g?.steps??(x.some(r=>positive(r.steps))?sum(x,'steps'):null);
+ let energyCaption13=energyCaption(intake)+(goal?' · plán ≈ '+fmt(goal)+' kcal':' · nastav profil');
+ return `<div class="row between wrap dash-heading"><h2>Den v přehledu</h2><button class="btn" data-nav="settings">${state.settings.age?'Upravit cíle':'Nastavit osobní profil'}</button></div><div class="grid dashboard13">
+ ${dashMetric('Příjem energie',energyValue(intake),'kcal',energyCaption13,'',goal&&intake.known?intake.sum/goal:null,'◉')}
+ ${balanceMetric()}
+ ${targetMetric('Pitný režim',waterRows.length?sum(waterRows,'ml')/1000:null,dashGoal('water'),'l','◊',2)}
+ ${dashMetric('Spánek',s.hours==null?'—':fmtHours(s.hours),'','Cíl '+fmt(dashGoal('sleep'),2)+' h · '+s.source,s.hours==null?'Bez záznamu':s.hours>=dashGoal('sleep')?'Splněno':'Pod cílem',s.hours==null?null:s.hours/dashGoal('sleep'),'☾')}
+ ${targetMetric('Kroky',steps,dashGoal('steps'),'kroků','↗',0,g?.steps!=null?'Garmin':'Ručně')}
+ ${targetMetric('Zapsaná aktivita',x.length?sum(x,'minutes'):null,dashGoal('movement'),'min','↗',1)}
+ ${weightMetric()}
+ ${dashMetric('BMI',bmi===null?'—':fmt(bmi,1),'kg/m²',bmi===null?'Nastav výšku a hmotnost':'Orientační ukazatel, ne složení těla','',null,'⚖')}
+ ${dashMetric('Body Battery',g?.battery==null?'—':fmt(g.battery),'/100','Garmin · aktuální údaj','',g?.battery!=null?g.battery/100:null,'▥')}
+ ${dashMetric('Stres',g?.stress==null?'—':fmt(g.stress),'/100','Garmin · denní průměr','',null,'◌')}
+ ${dashMetric('Klidový tep',g?.resting==null?'—':fmt(g.resting),'tep/min','Garmin','',null,'♡')}
+ ${expenditureMetric()}
+ </div>`;
+}
+async function loadGarminHistory(force=false){
+ if(!usableSession()||historyBusy||garminBusy)return;
+ const end=selected>=todayKey()?shift(todayKey(),-1):selected;
+ if(!force&&historyAttempt===end)return;
+ historyAttempt=end;historyBusy=true;historyMessage='Načítají se starší souhrny…';
+ const token=hubSession.token;
+ try{
+  for(let i=0;i<7;i++){
+   const date=shift(end,-i);
+   if(hubSession?.token!==token||!usableSession())break;
+   if(!force&&garminDays.has(date))continue;
+   const response=await fetch(HUB_URL+'/functions/v1/garmin-sync',{method:'POST',headers:{apikey:HUB_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({date}),cache:'no-store'});
+   if(!response.ok){historyMessage='Část starších údajů není dostupná. Můžeš zkusit načíst znovu.';return}
+   const payload=await response.json();if(hubSession?.token!==token)return;
+   if(payload.success&&payload.date===date)garminDays.set(date,{values:normalizeGarmin(payload.summary,date,payload.sleep),at:new Date().toLocaleString('cs-CZ')});
+  }
+  historyMessage='Starší souhrny načteny.';
+ }catch{historyMessage='Starší souhrny se nepodařilo načíst.'}
+ finally{historyBusy=false;if(!settingsDirty&&!activeModal&&(page==='home'||page==='history'))render()}
+}
+document.addEventListener('input',e=>{const form=e.target.closest?.('form');if(form?.id==='profileForm'){settingsDirty=true;updateProfilePreview(form)}if(form?.id==='settingsForm')settingsDirty=true});
+document.addEventListener('submit',e=>{if(e.target.id!=='profileForm')return;e.preventDefault();let data=Object.fromEntries(new FormData(e.target)),w=positive(data.estimateWeight),h=positive(data.height);
+ if(!w||!h||!positive(data.age))return toast('Doplň věk, výšku a hmotnost.');
+ if(data.goalWeight&&bmiFor(positive(data.goalWeight),h)<18.5)return toast('Zvol cíl v bezpečném rozmezí nebo pole nech prázdné.');
+ const c={...state.settings,...data,startWeight:state.settings.startWeight||w,profileDate:todayKey()};
+ // Save only an explicitly entered current measurement; avoid duplicates on setting edits.
+ const previous=currentWeight(todayKey());if(previous!==w)state.records.push({id:uid(),type:'body',date:todayKey(),time:timeNow(),weight:String(w)});
+ state.settings=c;settingsDirty=false;save();toast('Osobní profil uložen');
+});
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b?.hasAttribute('data-garmin-history'))loadGarminHistory(true);if(b?.hasAttribute('data-profile-code')){
+ const raw=$('profileCode')?.value?.trim()||'',v=raw.split('|');
+ if(v.length!==10||v[0]!=='BL13')return toast('Kód profilu není platný.');
+ const [_,age,height,weight,goal,sex,activity,sleep,water,steps]=v;
+ const f=$('profileForm'),data={age,height,estimateWeight:weight,goalWeight:goal,sex,activityLevel:activity,sleep,water,steps};
+ if(!f||!positive(age)||!positive(height)||!positive(weight)||!positive(goal)||!['Muž','Žena'].includes(sex)||!['Sedavá','Aktivní','Velmi aktivní'].includes(activity)||!positive(sleep)||!positive(water)||!positive(steps))return toast('Kód profilu není platný.');
+ for(const [k,val] of Object.entries(data)){const el=f.elements.namedItem(k);if(el)el.value=val}
+ settingsDirty=true;updateProfilePreview(f);toast('Profil vyplněn. Zkontroluj údaje a ulož.');
+ }});
+
+render();restoreSession();
+</script>
+</body></html>
